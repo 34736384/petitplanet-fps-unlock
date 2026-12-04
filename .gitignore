@@ -1,0 +1,18 @@
+# IDE / build output
+.vs/
+bin/
+obj/
+*.user
+
+# Binaries (the stub is built from UnlockerStub/ into petitplanet-fps-unlock/Resources/)
+*.dll
+*.exe
+*.lib
+*.exp
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+
+# Local notes
+NOTES.md
