@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="ReleaseMin" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="UnlockerStub/UnlockerStub.vcxproj" Id="96591b4f-ca2a-429b-961d-31a75667e2b9">
+    <BuildType Solution="ReleaseMin|*" Project="Release" />
+  </Project>
+  <Project Path="petitplanet-fps-unlock/petitplanet-fps-unlock.csproj">
+    <BuildDependency Project="UnlockerStub/UnlockerStub.vcxproj" />
+  </Project>
+</Solution>

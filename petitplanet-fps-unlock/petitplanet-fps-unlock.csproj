@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>petitplanet_fps_unlock</RootNamespace>
+    <AssemblyName>PetitPlanetFpsUnlock</AssemblyName>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <ApplicationManifest>Resources\app.manifest</ApplicationManifest>
+    <!-- Game icon, from PetitPlanet.exe (CN client) -->
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <Version>1.0.0</Version>
+    <Configurations>Debug;Release;ReleaseMin</Configurations>
+    <!-- English is in the designer files and Resources/Strings.resx; translations build into satellite assemblies (zh-Hans/, ja/, ...) -->
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+  <!-- ReleaseMin: build without third-party DLL injection (same as the original project) -->
+  <PropertyGroup Condition="'$(Configuration)'=='ReleaseMin'">
+    <Optimize>true</Optimize>
+    <DefineConstants>$(DefineConstants);RELEASEMIN</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Built by ..\UnlockerStub\UnlockerStub.vcxproj -->
+    <EmbeddedResource Include="Resources\UnlockerStub.dll" LogicalName="UnlockerStub.dll" />
+    <!-- Window and tray icon with every size, see Utility\AppIcon.cs -->
+    <EmbeddedResource Include="Resources\app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+
+</Project>
