@@ -99,6 +99,7 @@
             //
             // InputFPS
             //
+            InputFPS.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             InputFPS.Location = new Point(47, 31);
             InputFPS.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             InputFPS.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
@@ -110,6 +111,7 @@
             // CBUnlimited
             //
             CBUnlimited.AutoSize = true;
+            CBUnlimited.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             CBUnlimited.Location = new Point(187, 33);
             CBUnlimited.Name = "CBUnlimited";
             CBUnlimited.Size = new Size(78, 19);
@@ -122,6 +124,7 @@
             // SliderFPS
             //
             SliderFPS.AutoSize = false;
+            SliderFPS.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             SliderFPS.Location = new Point(12, 58);
             SliderFPS.Maximum = 1000;
             SliderFPS.Minimum = 10;
@@ -144,6 +147,7 @@
             //
             // BtnStartGame
             //
+            BtnStartGame.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             BtnStartGame.Location = new Point(197, 86);
             BtnStartGame.Name = "BtnStartGame";
             BtnStartGame.Size = new Size(75, 23);

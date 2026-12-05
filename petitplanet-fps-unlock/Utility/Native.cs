@@ -13,6 +13,7 @@ namespace petitplanet_fps_unlock.Utility
         public const uint STILL_ACTIVE = 259;
         public const uint INFINITE = 0xFFFFFFFF;
         public const uint SE_DEBUG_PRIVILEGE = 20;
+        public const int DWMWA_CAPTION_BUTTON_BOUNDS = 5;
 
         [DllImport("user32.dll")]
         public static extern bool EnumWindows(EnumWindowsProc enumProc, IntPtr lParam);
@@ -46,6 +47,9 @@ namespace petitplanet_fps_unlock.Utility
 
         [DllImport("user32.dll")]
         public static extern int ReleaseDC(IntPtr hWnd, IntPtr hDC);
+
+        [DllImport("dwmapi.dll")]
+        public static extern int DwmGetWindowAttribute(IntPtr hwnd, int dwAttribute, out RECT pvAttribute, int cbAttribute);
 
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern IntPtr OpenProcess(uint dwDesiredAccess, bool bInheritHandle, uint dwProcessId);
@@ -122,6 +126,15 @@ namespace petitplanet_fps_unlock.Utility
     internal static class MemoryProtection
     {
         public const uint READWRITE = 0x04;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct RECT
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
     }
 
     [StructLayout(LayoutKind.Sequential)]

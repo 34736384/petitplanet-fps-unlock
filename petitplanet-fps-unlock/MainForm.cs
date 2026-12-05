@@ -54,6 +54,7 @@ namespace petitplanet_fps_unlock
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+            CaptionFit.Apply(this);
             _windowLocation = Location;
             _windowSize = Size;
 
