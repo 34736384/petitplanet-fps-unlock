@@ -41,8 +41,9 @@ namespace petitplanet_fps_unlock
 
         private void UpdateFpsControls()
         {
-            InputFPS.Enabled = !_config.UnlimitedFPS;
-            SliderFPS.Enabled = !_config.UnlimitedFPS;
+            // read the check box, not the config: this handler is subscribed before the binding, so it runs before the config is updated
+            InputFPS.Enabled = !CBUnlimited.Checked;
+            SliderFPS.Enabled = !CBUnlimited.Checked;
         }
 
         private string FpsText => _config.UnlimitedFPS ? Strings.Unlimited : _config.FPSTarget.ToString();
