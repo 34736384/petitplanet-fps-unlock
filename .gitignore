@@ -16,3 +16,6 @@ obj/
 
 # Local notes
 NOTES.md
+
+# Publish profiles (local paths)
+*.pubxml
